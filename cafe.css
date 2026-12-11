@@ -1,0 +1,540 @@
+/* ===== 달빛 카페: 밤하늘 테마 ===== */
+:root {
+    --bg: #070b1f;            /* 밤하늘 (가장 어두움) */
+    --card: #202b5a;          /* 메뉴 카드 배경 */
+    --card-hover: #2a3770;
+    --border: #8ea2f0;        /* 카드·탭·주문 목록 테두리 (배경과 뚜렷이 구분되는 밝은 보라빛 파랑) */
+    --moon: #f6d77a;
+    --text: #e8ecf5;
+    --sub: #a9b2d0;
+    --line: #2c3766;          /* 구분선 */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    padding: 24px 24px 40px;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    /* 별: 크기가 다른 점을 반복해서 밤하늘처럼 */
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1px 1px at 90px 80px, #cfd8ff, transparent),
+        radial-gradient(1.5px 1.5px at 160px 20px, #fff4c9, transparent),
+        radial-gradient(1px 1px at 60px 140px, #ffffff, transparent),
+        radial-gradient(1px 1px at 200px 120px, #cfd8ff, transparent);
+    background-size: 220px 170px;
+    line-height: 1.6;
+}
+
+/* 달: 은은하게 번지는 달빛 (화면에 고정) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 88% 26%, #fff6d6 0, #fff2c4 26px, rgba(255, 240, 190, 0) 34px),
+        radial-gradient(circle at 88% 26%, rgba(246, 215, 122, 0.38), rgba(246, 215, 122, 0.14) 150px, rgba(246, 215, 122, 0) 380px);
+    filter: blur(1.5px);
+}
+
+/* 구름: 달 앞을 느리게 지나가며 달빛을 가렸다 비춤 */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -5% -12%;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(ellipse 300px 50px at 78% 21%, rgba(150, 165, 210, 0.34), rgba(150, 165, 210, 0) 70%),
+        radial-gradient(ellipse 260px 34px at 90% 29.5%, rgba(170, 182, 222, 0.22), rgba(170, 182, 222, 0) 70%),
+        radial-gradient(ellipse 380px 80px at 97% 38%, rgba(130, 145, 195, 0.30), rgba(130, 145, 195, 0) 70%),
+        radial-gradient(ellipse 420px 90px at 68% 36%, rgba(110, 125, 175, 0.28), rgba(110, 125, 175, 0) 70%),
+        radial-gradient(ellipse 380px 80px at 18% 12%, rgba(120, 135, 185, 0.28), rgba(120, 135, 185, 0) 70%),
+        radial-gradient(ellipse 460px 100px at 30% 78%, rgba(110, 125, 175, 0.25), rgba(110, 125, 175, 0) 70%),
+        radial-gradient(ellipse 360px 80px at 85% 88%, rgba(120, 135, 185, 0.26), rgba(120, 135, 185, 0) 70%);
+    filter: blur(12px);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+a {
+    color: var(--moon);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+/* ===== 헤더 ===== */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 1px;
+    color: var(--moon);
+}
+
+.slogan {
+    margin: 2px 0 0;
+    color: var(--sub);
+    font-size: 14px;
+}
+
+/* 초승달 */
+.moon {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: inset -14px 0 0 0 var(--moon);
+    transform: rotate(-20deg);
+    filter: drop-shadow(0 0 8px rgba(246, 215, 122, 0.6));
+    flex-shrink: 0;
+}
+
+/* 검색창: 평소에는 돋보기 모양으로 줄어 있다가, 마우스를 올리거나 클릭하면 펼쳐짐 */
+.search {
+    position: relative;
+}
+
+.search::before {
+    content: "🔍";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.search input {
+    display: block;
+    width: 44px;
+    height: 44px;
+    padding: 0 0 0 40px;
+    color: var(--text);
+    background-color: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* 펼쳐지는 경우: 마우스 올림 / 키보드·클릭으로 선택 / 검색어가 입력되어 있을 때 */
+.search:hover input,
+.search input:focus,
+.search input:not(:placeholder-shown) {
+    width: 260px;
+    padding-right: 14px;
+    cursor: text;
+}
+
+.search input::placeholder {
+    color: var(--sub);
+}
+
+.search input:focus {
+    outline: 2px solid var(--moon);
+    outline-offset: 1px;
+}
+
+/* ===== 이달의 추천 ===== */
+.recommend {
+    margin-top: 24px;
+    padding: 18px;
+    background-color: rgba(7, 11, 31, 0.22);
+    border: 1px solid rgba(246, 215, 122, 0.45);
+    border-radius: 14px;
+}
+
+.section-sub {
+    margin: -6px 0 14px;
+    color: var(--sub);
+    font-size: 14px;
+}
+
+/* ===== 레이아웃 ===== */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+    margin-top: 28px;
+    align-items: start;
+}
+
+/* ===== 탭 ===== */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tab {
+    padding: 8px 16px;
+    color: var(--text);
+    background-color: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.tab:hover {
+    background-color: var(--card-hover);
+}
+
+.tab.active {
+    color: #1b1b1b;
+    background-color: var(--moon);
+    border-color: var(--moon);
+    font-weight: bold;
+}
+
+/* ===== 메뉴 카드 ===== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.card:hover {
+    background-color: var(--card-hover);
+    border-color: var(--moon);
+}
+
+.card-featured {
+    border-color: var(--moon);
+    box-shadow: 0 0 16px rgba(246, 215, 122, 0.3), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: 52px; /* 배지가 2개여도 카드 이름 위치가 같도록 */
+}
+
+.card-emoji {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.badge {
+    padding: 2px 8px;
+    color: #1b1b1b;
+    background-color: var(--moon);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.badge-season {
+    color: #ffffff;
+    background-color: #7b61d1;
+}
+
+/* 할인중 배지: 붉은색 */
+.badge-sale {
+    color: #ffffff;
+    background-color: #e53935;
+}
+
+.card-name {
+    margin: 4px 0 0;
+    font-size: 17px;
+}
+
+.card-desc {
+    margin: 0;
+    color: var(--sub);
+    font-size: 13px;
+    flex-grow: 1;
+}
+
+.card-price {
+    margin: 6px 0 0;
+    color: var(--moon);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 할인 메뉴: 정가는 취소선으로 가리고, 할인가는 붉은색 */
+.price-old {
+    margin-right: 8px;
+    color: var(--sub);
+    font-size: 14px;
+    font-weight: normal;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+
+.price-sale {
+    color: #ff6b6b;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.card-actions select {
+    padding: 6px 8px;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.btn {
+    padding: 8px 14px;
+    color: #1b1b1b;
+    background-color: var(--moon);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+.btn-add {
+    flex-grow: 1;
+}
+
+.btn-ghost {
+    color: var(--text);
+    background-color: transparent;
+    border: 1px solid var(--line);
+    font-weight: normal;
+}
+
+.empty-message {
+    padding: 30px 0;
+    color: var(--sub);
+    text-align: center;
+}
+
+/* ===== 주문 목록 ===== */
+.cart {
+    position: sticky;
+    top: 16px;
+    padding: 18px;
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.cart-empty {
+    margin: 0 0 8px;
+    color: var(--sub);
+    font-size: 14px;
+}
+
+.cart-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cart-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item-name {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-btn,
+.remove-btn {
+    width: 28px;
+    height: 28px;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.qty-btn:hover,
+.remove-btn:hover {
+    border-color: var(--moon);
+}
+
+.qty {
+    min-width: 22px;
+    text-align: center;
+}
+
+.line-price {
+    margin-left: auto;
+    color: var(--moon);
+    font-size: 14px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 14px 0 10px;
+    font-size: 16px;
+}
+
+.cart-total strong {
+    color: var(--moon);
+    font-size: 20px;
+}
+
+/* ===== 푸터 ===== */
+.site-footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--sub);
+    font-size: 14px;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 14px;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* 터치 화면에는 마우스 올림이 없으므로 검색창을 항상 펼쳐 둠 */
+    .search,
+    .search input,
+    .search:hover input,
+    .search input:focus {
+        width: 100%;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand h1 {
+        font-size: 26px;
+    }
+}
+
+/* 움직임을 줄이고 싶은 사용자 설정 존중 */
+@media (prefers-reduced-motion: no-preference) {
+    .card {
+        transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .search input {
+        transition: width 0.3s ease;
+    }
+
+    /* 구름이 천천히 좌우로 흘러감 */
+    body::after {
+        animation: cloud-drift 70s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes cloud-drift {
+    from {
+        transform: translateX(-4%);
+    }
+
+    to {
+        transform: translateX(4%);
+    }
+}

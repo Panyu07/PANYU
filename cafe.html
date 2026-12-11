@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>달빛 카페 메뉴판</title>
+    <link rel="stylesheet" href="cafe.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- 헤더: 로고, 슬로건, 검색 -->
+        <header class="site-header">
+            <div class="brand">
+                <span class="moon" aria-hidden="true"></span>
+                <div>
+                    <h1>달빛 카페</h1>
+                    <p class="slogan">별이 뜨는 밤, 달빛처럼 은은한 한 잔</p>
+                </div>
+            </div>
+
+            <div class="search">
+                <label for="search" class="sr-only">메뉴 검색</label>
+                <input type="search" id="search" placeholder="메뉴 검색 (예: 라떼)" autocomplete="off">
+            </div>
+        </header>
+
+        <main>
+            <!-- 이달의 추천 / 시즌 메뉴 -->
+            <section id="recommend" class="recommend">
+                <h2>🌙 이달의 추천</h2>
+                <p id="recommend-sub" class="section-sub"></p>
+                <div id="recommend-list" class="card-grid"></div>
+            </section>
+
+            <div class="layout">
+                <!-- 메뉴판 -->
+                <section id="menu" class="menu-section">
+                    <h2>메뉴판</h2>
+
+                    <nav class="tabs" aria-label="메뉴 카테고리">
+                        <button type="button" class="tab active" data-category="all" aria-pressed="true">전체</button>
+                        <button type="button" class="tab" data-category="coffee" aria-pressed="false">☕ 커피</button>
+                        <button type="button" class="tab" data-category="tea" aria-pressed="false">🍵 논커피·티</button>
+                        <button type="button" class="tab" data-category="dessert" aria-pressed="false">🥐 디저트</button>
+                    </nav>
+
+                    <div id="menu-list" class="card-grid"></div>
+                    <p id="empty-message" class="empty-message" hidden>검색 결과 없음</p>
+                </section>
+
+                <!-- 주문 목록 -->
+                <aside id="cart" class="cart">
+                    <h2>🛒 주문 목록</h2>
+                    <p id="cart-empty" class="cart-empty">아직 담은 메뉴가 없어요.</p>
+                    <ul id="cart-list" class="cart-list"></ul>
+                    <p class="cart-total">합계 <strong id="cart-total">0원</strong></p>
+                    <button type="button" id="clear-cart" class="btn btn-ghost">비우기</button>
+                </aside>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p><a href="index.html">← 포트폴리오로 돌아가기</a></p>
+            <p>최종 수정일: 2026-11-12</p>
+        </footer>
+    </div>
+
+    <script src="cafe.js"></script>
+</body>
+</html>
